@@ -132,8 +132,6 @@ Released under the MIT License.
 
 ## Author
 
-David Thornhill
-
 Cybersecurity student and technology enthusiast.
 
 GitHub: https://github.com/DAV0H
