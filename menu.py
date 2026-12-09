@@ -1,5 +1,5 @@
 # Cyber toolkit launcher
-T=(("Subnet","subnet"),("Base","baseconv"),("Cipher","cipher"),("Hash","hashes"),("FileSig","filesig"),("Time","timecvt"),("CVSS","cvss"),("Entropy","entropy"),("Ports","ports"))
+T=(("Subnet","subnet"),("Base","baseconv"),("Cipher","cipher"),("Hash","hashes"),("FileSig","filesig"),("Time","timecvt"),("CVSS","cvss"),("Entropy","entropy"),("Ports","ports"),("VLSM","vlsm"),("Base64","b64"),("XOR","xorbrute"),("EventID","eventid"),("Flash","flash"))
 def show():
   i=0
   while i<len(T):
@@ -28,7 +28,9 @@ def main():
     del m
     try:
       import sys
-      del sys.modules[name]
+      for k in (name,"b64"):
+        if k in sys.modules:
+          del sys.modules[k]
     except:
       pass
     try:
