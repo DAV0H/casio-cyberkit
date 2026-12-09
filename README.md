@@ -16,6 +16,8 @@ It is designed for cybersecurity students, IT professionals, networking enthusia
 - Network and broadcast address identification
 - First and last usable host addresses
 - Usable host count
+- VLSM subnet allocation by required host counts
+- Equal subnet splitting to a chosen prefix length
 - Database of 48 common network ports and services
 - Randomized network port practice quizzes
 
@@ -24,6 +26,7 @@ It is designed for cybersecurity students, IT professionals, networking enthusia
 - Caesar cipher brute-force analysis
 - Vigenère cipher
 - Repeating-key XOR
+- Single-byte XOR brute-force with English scoring and optional known-text (crib) filter
 - Atbash cipher
 - Letter frequency analysis
 - CRC32 checksum generation
@@ -39,6 +42,9 @@ It is designed for cybersecurity students, IT professionals, networking enthusia
 - WebKit timestamp conversion
 - HFS+ timestamp conversion
 - Little-endian hexadecimal input support
+- Database of 47 key Windows Security, System, PowerShell, and Defender event IDs
+- Windows logon type reference
+- Randomized event ID practice quizzes
 
 ### Cybersecurity
 - CVSS v3.1 base score calculator
@@ -55,6 +61,12 @@ It is designed for cybersecurity students, IT professionals, networking enthusia
 - ASCII representation
 - Text-to-hexadecimal conversion
 - Text-to-decimal conversion
+- Base64 encoding and decoding (text or hexadecimal, URL-safe and unpadded input accepted)
+
+### Study
+- Flashcards: 52 Security+ acronyms
+- Flashcards: OSI model layer identification (auto-checked)
+- Flashcards: 25 common attack types
 
 ## Supported Hardware
 
@@ -67,7 +79,7 @@ Compatibility with other Casio Python-enabled calculators has not been verified.
 1. Download or clone this repository.
 2. Connect the Casio fx-9750GIII to your computer using a USB cable.
 3. Enter USB storage mode on the calculator.
-4. Transfer all ten Python files to the calculator's storage.
+4. Transfer all fifteen Python files to the calculator's storage.
 5. Safely disconnect the calculator.
 6. Open Python mode.
 7. Select and execute `menu.py`.
@@ -80,7 +92,9 @@ Compatibility with other Casio Python-enabled calculators has not been verified.
 3 Cipher   4 Hash
 5 FileSig  6 Time
 7 CVSS     8 Entropy
-9 Ports
+9 Ports    10 VLSM
+11 Base64  12 XOR
+13 EventID 14 Flash
 # (EXE=quit):
 ```
 
@@ -100,6 +114,11 @@ casio-cyberkit/
 ├── cvss.py
 ├── entropy.py
 ├── ports.py
+├── vlsm.py
+├── b64.py
+├── xorbrute.py
+├── eventid.py
+├── flash.py
 ├── README.md
 └── LICENSE
 ```
