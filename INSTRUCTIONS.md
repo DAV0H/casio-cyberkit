@@ -664,6 +664,8 @@ Read the log, press EXE to see the choices, then enter a letter. Press EXE on it
 
 ## 21. EZBOT Chatbot
 
+> **Full guide:** [EZBOT.md](EZBOT.md) covers EZBOT in detail: starting and quitting, typing tips, every command, the tool names you can open, threat actor names, how input is read, and troubleshooting.
+
 **File:** EZBOT.py (run it directly, not from the menu)
 
 EZBOT is an offline, rule-based chatbot that can also call every CyberKit tool. It must be in the same folder as the tool files.

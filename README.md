@@ -145,6 +145,8 @@ Net  192.168.1.64/26
 
 Tools are loaded one at a time and unloaded afterward to save memory. EZBOT is a rule-based chatbot, not a language model.
 
+**Full guide:** see [EZBOT.md](EZBOT.md) for step-by-step instructions, every command, the tool names you can open, threat actor names, chat tips and troubleshooting.
+
 ## Repository Structure
 
 ```
@@ -169,6 +171,7 @@ casio-cyberkit/
 ├── urlchk.py
 ├── logquiz.py
 ├── INSTRUCTIONS.md
+├── EZBOT.md
 ├── README.md
 └── LICENSE
 ```
