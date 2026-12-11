@@ -63,6 +63,12 @@ It is designed for cybersecurity students, IT professionals, networking enthusia
 - Text-to-decimal conversion
 - Base64 encoding and decoding (text or hexadecimal, URL-safe and unpadded input accepted)
 
+### EZBOT Chatbot
+- Offline ELIZA-style chatbot (`EZBOT.py`) that reflects what you type back as questions
+- Remembers your name for the session and solves simple math (`calc 2*(3+4)`)
+- Built-in CyberKit link: `tools` lists the kit, `open <tool>` launches any tool
+- One-line lookups inside chat: `port 3389`, `event 4625`, `subnet 10.0.0.0/22`, `md5 abc`, `sha1 abc`, `crc abc`, `conv 0xFF`, `sig 89504E47`
+
 ### Study
 - Flashcards: 52 Security+ acronyms
 - Flashcards: OSI model layer identification (auto-checked)
@@ -79,10 +85,10 @@ Compatibility with other Casio Python-enabled calculators has not been verified.
 1. Download or clone this repository.
 2. Connect the Casio fx-9750GIII to your computer using a USB cable.
 3. Enter USB storage mode on the calculator.
-4. Transfer all fifteen Python files to the calculator's storage.
+4. Transfer all sixteen Python files to the calculator's storage.
 5. Safely disconnect the calculator.
 6. Open Python mode.
-7. Select and execute `menu.py`.
+7. Select and execute `menu.py`, or `EZBOT.py` to use the kit through the chatbot.
 
 ## Main Menu
 
@@ -100,11 +106,39 @@ Compatibility with other Casio Python-enabled calculators has not been verified.
 
 Select the corresponding number to launch a tool.
 
+## EZBOT
+
+Run `EZBOT.py` to chat with an offline bot that can also call the CyberKit tools. It must sit in the same folder as the tool files.
+
+```
+EZBOT v2 + CyberKit
+tools=kit  bye=quit
+> what is port 3389?
+RDP
+> event 4625
+Logon failed
+> subnet 192.168.1.77/26
+Net  192.168.1.64/26
+...
+> open cipher
+```
+
+| Command | Action |
+|---|---|
+| `tools` | List kit tools and example commands |
+| `open <tool>` | Launch a full tool (EXE on a blank line returns to chat) |
+| `port`, `event`, `subnet`, `md5`, `sha1`, `crc`, `conv`, `sig` + value | Quick one-line answer |
+| `calc <expr>` | Basic math |
+| `bye` | Quit |
+
+Tools are loaded one at a time and unloaded afterward to save memory. EZBOT is a rule-based chatbot, not a language model.
+
 ## Repository Structure
 
 ```
 casio-cyberkit/
 ├── menu.py
+├── EZBOT.py
 ├── subnet.py
 ├── baseconv.py
 ├── cipher.py
