@@ -1,4 +1,4 @@
-# EZBOT v2 - offline chatbot
+# EZBOT v3 - offline chatbot
 # + Casio CyberKit link
 # fx-9750GIII
 from random import randint
@@ -24,7 +24,9 @@ K=(("subnet","subnet"),("base","baseconv"),
 ("cvss","cvss"),("entropy","entropy"),
 ("ports","ports"),("vlsm","vlsm"),
 ("base64","b64"),("xor","xorbrute"),
-("eventid","eventid"),("flash","flash"))
+("eventid","eventid"),("flash","flash"),
+("actors","actors"),("url","urlchk"),
+("quiz","logquiz"))
 
 def load(n):
   try:
@@ -72,6 +74,8 @@ def tools():
   print("subnet 10.0.0.0/22")
   print("md5 abc  conv 0xFF")
   print("sig 89504E47")
+  print("apt28  lazarus")
+  print("url paypa1.top  quiz")
 
 def openk(a):
   for k,f in K:
@@ -113,7 +117,24 @@ C={"port":("ports",lambda m,a:m.find(a)),
 "sha1":("hashes",h_sha),
 "crc":("hashes",h_crc),
 "conv":("baseconv",b_conv),
-"sig":("filesig",f_sig)}
+"sig":("filesig",f_sig),
+"actor":("actors",lambda m,a:m.find(a)),
+"url":("urlchk",lambda m,a:m.check(a))}
+
+# phrases that mean a threat actor
+TA=(" apt2"," lazarus"," scattered spider",
+" volt typhoon"," salt typhoon"," cozy bear",
+" fancy bear"," nobelium"," sofacy",
+" midnight blizzard"," forest blizzard",
+" hidden cobra"," octo tempest")
+
+def actorq(t):
+  p=" "+t+" "
+  for k in TA:
+    if k in p:
+      kit("actors",lambda m,a:m.find(a),t)
+      return True
+  return False
 
 def kitcmd(raw):
   # finds "port 22" etc anywhere
@@ -183,7 +204,12 @@ def reply(raw):
   if t.startswith("open "):
     openk(t[5:].strip())
     return None
+  if t in ("quiz","log quiz"):
+    openk("quiz")
+    return None
   if kitcmd(raw):
+    return None
+  if actorq(t):
     return None
   if t.startswith("my name is "):
     name=t[11:].strip()
@@ -210,7 +236,7 @@ def reply(raw):
       return r.replace("#",rest)
   return pick(D)
 
-print("EZBOT v2 + CyberKit")
+print("EZBOT v3 + CyberKit")
 print("tools=kit  bye=quit")
 while True:
   raw=input("> ").strip()

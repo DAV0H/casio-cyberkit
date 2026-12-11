@@ -1,5 +1,5 @@
 # Cyber toolkit launcher
-T=(("Subnet","subnet"),("Base","baseconv"),("Cipher","cipher"),("Hash","hashes"),("FileSig","filesig"),("Time","timecvt"),("CVSS","cvss"),("Entropy","entropy"),("Ports","ports"),("VLSM","vlsm"),("Base64","b64"),("XOR","xorbrute"),("EventID","eventid"),("Flash","flash"))
+T=(("Subnet","subnet"),("Base","baseconv"),("Cipher","cipher"),("Hash","hashes"),("FileSig","filesig"),("Time","timecvt"),("CVSS","cvss"),("Entropy","entropy"),("Ports","ports"),("VLSM","vlsm"),("Base64","b64"),("XOR","xorbrute"),("EventID","eventid"),("Flash","flash"),("Actors","actors"),("URLchk","urlchk"),("LogQuiz","logquiz"))
 def show():
   i=0
   while i<len(T):

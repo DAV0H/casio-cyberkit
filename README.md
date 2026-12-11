@@ -63,11 +63,16 @@ It is designed for cybersecurity students, IT professionals, networking enthusia
 - Text-to-decimal conversion
 - Base64 encoding and decoding (text or hexadecimal, URL-safe and unpadded input accepted)
 
+### Threat Intelligence and Phishing
+- Threat actor pocket guide: APT28, APT29, Scattered Spider, Volt Typhoon, Salt Typhoon and Lazarus Group (aliases, origin, goals, targets, notable operations)
+- Phishing URL checker: flags raw IPs, `@` tricks, shorteners, punycode, risky TLDs, brand look-alikes and more
+- SSH log quiz: spot brute force, password spraying, invalid-user scans and compromises
+
 ### EZBOT Chatbot
 - Offline ELIZA-style chatbot (`EZBOT.py`) that reflects what you type back as questions
 - Remembers your name for the session and solves simple math (`calc 2*(3+4)`)
 - Built-in CyberKit link: `tools` lists the kit, `open <tool>` launches any tool
-- One-line lookups inside chat: `port 3389`, `event 4625`, `subnet 10.0.0.0/22`, `md5 abc`, `sha1 abc`, `crc abc`, `conv 0xFF`, `sig 89504E47`
+- One-line lookups inside chat: `port 3389`, `event 4625`, `subnet 10.0.0.0/22`, `md5 abc`, `sha1 abc`, `crc abc`, `conv 0xFF`, `sig 89504E47`, `url <link>`, threat actor names like `apt28`, and `quiz`
 
 ### Study
 - Flashcards: 52 Security+ acronyms
@@ -85,10 +90,12 @@ Compatibility with other Casio Python-enabled calculators has not been verified.
 1. Download or clone this repository.
 2. Connect the Casio fx-9750GIII to your computer using a USB cable.
 3. Enter USB storage mode on the calculator.
-4. Transfer all sixteen Python files to the calculator's storage.
+4. Transfer all nineteen Python files to the calculator's storage.
 5. Safely disconnect the calculator.
 6. Open Python mode.
 7. Select and execute `menu.py`, or `EZBOT.py` to use the kit through the chatbot.
+
+Full usage for every tool is in [INSTRUCTIONS.md](INSTRUCTIONS.md).
 
 ## Main Menu
 
@@ -101,6 +108,8 @@ Compatibility with other Casio Python-enabled calculators has not been verified.
 9 Ports    10 VLSM
 11 Base64  12 XOR
 13 EventID 14 Flash
+15 Actors  16 URLchk
+17 LogQuiz
 # (EXE=quit):
 ```
 
@@ -111,7 +120,7 @@ Select the corresponding number to launch a tool.
 Run `EZBOT.py` to chat with an offline bot that can also call the CyberKit tools. It must sit in the same folder as the tool files.
 
 ```
-EZBOT v2 + CyberKit
+EZBOT v3 + CyberKit
 tools=kit  bye=quit
 > what is port 3389?
 RDP
@@ -128,6 +137,9 @@ Net  192.168.1.64/26
 | `tools` | List kit tools and example commands |
 | `open <tool>` | Launch a full tool (EXE on a blank line returns to chat) |
 | `port`, `event`, `subnet`, `md5`, `sha1`, `crc`, `conv`, `sig` + value | Quick one-line answer |
+| `apt28`, `tell me about lazarus` | Threat actor profile |
+| `url <link>` | Phishing red-flag check |
+| `quiz` | SSH log quiz |
 | `calc <expr>` | Basic math |
 | `bye` | Quit |
 
@@ -153,6 +165,10 @@ casio-cyberkit/
 ├── xorbrute.py
 ├── eventid.py
 ├── flash.py
+├── actors.py
+├── urlchk.py
+├── logquiz.py
+├── INSTRUCTIONS.md
 ├── README.md
 └── LICENSE
 ```
