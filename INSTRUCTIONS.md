@@ -5,7 +5,7 @@
 - Casio fx-9750GIII graphing calculator
 - USB data cable
 - Computer with USB connectivity
-- All nineteen Casio CyberKit Python files
+- All twenty Casio CyberKit Python files
 
 No internet connection or additional Python packages are required to operate the toolkit.
 
@@ -18,7 +18,7 @@ No internet connection or additional Python packages are required to operate the
 5. Connect the calculator to your computer using a USB data cable.
 6. Press **F1 (USB Flash)** on the calculator.
 7. Open the calculator's storage drive on your computer.
-8. Copy the following nineteen Python files directly into the calculator's root storage directory:
+8. Copy the following twenty Python files directly into the calculator's root storage directory:
 
 ```
 menu.py      EZBOT.py
@@ -30,7 +30,7 @@ ports.py     vlsm.py
 b64.py       xorbrute.py
 eventid.py   flash.py
 actors.py    urlchk.py
-logquiz.py
+logquiz.py   dance.py
 ```
 
 9. Safely eject the calculator from your computer.
@@ -56,7 +56,7 @@ After running `menu.py`, the following menu will appear:
 11 Base64  12 XOR
 13 EventID 14 Flash
 15 Actors  16 URLchk
-17 LogQuiz
+17 LogQuiz 18 Dance
 # (EXE=quit):
 ```
 
@@ -662,7 +662,23 @@ Read the log, press EXE to see the choices, then enter a letter. Press EXE on it
 
 ---
 
-## 21. EZBOT Chatbot
+## 21. Function Dance
+
+**Menu option:** 18
+
+**File:** dance.py
+
+Plays a 34-move animation on the graph screen. In each move the calculator draws an equation, such as `y=x^2` or `y=x(x-2)(x+2)`, and places stick figures on the curve so the graph becomes their arms. The equation appears in the top-left corner. Moves go from simple powers through cube roots and cubics to Chebyshev polynomials, then the dance repeats once and ends with "Thanks for watching!".
+
+Press any key after the last screen to return to the menu. Press AC/ON to stop early.
+
+To change the speed, edit `DELAY` near the top of `dance.py` (higher is slower). `LOOPS` sets how many times the dance plays.
+
+Inspired by the "function dance" math videos by @brian_studyyy on TikTok.
+
+---
+
+## 22. EZBOT Chatbot
 
 > **Full guide:** [EZBOT.md](EZBOT.md) covers EZBOT in detail: starting and quitting, typing tips, every command, the tool names you can open, threat actor names, how input is read, and troubleshooting.
 
@@ -682,6 +698,7 @@ EZBOT is an offline, rule-based chatbot that can also call every CyberKit tool. 
 | `apt28`, `tell me about lazarus` | Threat actor profile |
 | `url <link>` | Phishing red-flag check |
 | `quiz` | SSH log quiz |
+| `dance` | Function dance animation |
 | `calc 2*(3+4)` | Basic math |
 | `my name is ...` | EZBOT remembers your name for the session |
 | `bye` | Quit |
@@ -690,7 +707,7 @@ Anything else gets a chat reply. Quick commands work inside sentences, such as `
 
 ---
 
-## 22. Troubleshooting
+## 23. Troubleshooting
 
 | Problem | Fix |
 |---|---|

@@ -68,6 +68,10 @@ It is designed for cybersecurity students, IT professionals, networking enthusia
 - Phishing URL checker: flags raw IPs, `@` tricks, shorteners, punycode, risky TLDs, brand look-alikes and more
 - SSH log quiz: spot brute force, password spraying, invalid-user scans and compromises
 
+### Function Dance
+- Stick-figure animation where the arms are the graph of each equation, from `y=x^2` up to Chebyshev polynomials (34 moves)
+- Uses the calculator's `casioplot` graphics; inspired by the "function dance" math videos by @brian_studyyy on TikTok
+
 ### EZBOT Chatbot
 - Offline ELIZA-style chatbot (`EZBOT.py`) that reflects what you type back as questions
 - Remembers your name for the session and solves simple math (`calc 2*(3+4)`)
@@ -90,7 +94,7 @@ Compatibility with other Casio Python-enabled calculators has not been verified.
 1. Download or clone this repository.
 2. Connect the Casio fx-9750GIII to your computer using a USB cable.
 3. Enter USB storage mode on the calculator.
-4. Transfer all nineteen Python files to the calculator's storage.
+4. Transfer all twenty Python files to the calculator's storage.
 5. Safely disconnect the calculator.
 6. Open Python mode.
 7. Select and execute `menu.py`, or `EZBOT.py` to use the kit through the chatbot.
@@ -109,7 +113,7 @@ Full usage for every tool is in [INSTRUCTIONS.md](INSTRUCTIONS.md).
 11 Base64  12 XOR
 13 EventID 14 Flash
 15 Actors  16 URLchk
-17 LogQuiz
+17 LogQuiz 18 Dance
 # (EXE=quit):
 ```
 
@@ -140,6 +144,7 @@ Net  192.168.1.64/26
 | `apt28`, `tell me about lazarus` | Threat actor profile |
 | `url <link>` | Phishing red-flag check |
 | `quiz` | SSH log quiz |
+| `dance` | Function dance animation |
 | `calc <expr>` | Basic math |
 | `bye` | Quit |
 
@@ -170,6 +175,7 @@ casio-cyberkit/
 ├── actors.py
 ├── urlchk.py
 ├── logquiz.py
+├── dance.py
 ├── INSTRUCTIONS.md
 ├── EZBOT.md
 ├── README.md

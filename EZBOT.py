@@ -26,7 +26,7 @@ K=(("subnet","subnet"),("base","baseconv"),
 ("base64","b64"),("xor","xorbrute"),
 ("eventid","eventid"),("flash","flash"),
 ("actors","actors"),("url","urlchk"),
-("quiz","logquiz"))
+("quiz","logquiz"),("dance","dance"))
 
 def load(n):
   try:
@@ -76,6 +76,7 @@ def tools():
   print("sig 89504E47")
   print("apt28  lazarus")
   print("url paypa1.top  quiz")
+  print("dance")
 
 def openk(a):
   for k,f in K:
@@ -203,6 +204,9 @@ def reply(raw):
     return None
   if t.startswith("open "):
     openk(t[5:].strip())
+    return None
+  if t in ("dance","dance for me","do a dance"):
+    openk("dance")
     return None
   if t in ("quiz","log quiz"):
     openk("quiz")
